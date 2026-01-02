@@ -1,34 +1,38 @@
-document.addEventListener("DOMContentLoaded", function (){
-    const display = document.getElementById("display");
-    const buttons = Array.from(document.getElementsByClassName("button"));
-     let currentInput = "";
-     let operator = "";
-     let previousInput = "";
+document.addEventListener("DOMContentLoaded", function () {
+  const display = document.getElementById("display");
+  const buttons = Array.from(document.getElementsByClassName("button"));
 
-     buttons.map(button) => {
-        button.addEventListener("click",(e) =>{
-            const value = e.target.innerText;
-            if (value === "C") {
-      currentInput = "";
-      operator = "";
-      previousInput = "";
-      display.innerText = "";
-            } else if (value === "C") {
-              if (currentInput && previousInput && operator){
-               currentInput = eval(`${previousInput}${operator}${currentInput}`)
-               display.innerText = currentInput;
+  let currentInput = "";
+  let operator = "";
+  let previousInput = "";
+
+  buttons.forEach(button => {
+    button.addEventListener("click", (e) => {
+      const value = e.target.innerText;
+
+      if (value === "C") {
+        currentInput = "";
+        operator = "";
+        previousInput = "";
+        display.innerText = "";
+      } 
+      else if (value === "=") {
+        if (currentInput && previousInput && operator) {
+          currentInput = eval(`${previousInput}${operator}${currentInput}`);
+          display.innerText = currentInput;
           previousInput = "";
           operator = "";
-              }
-            } else if (["+", "-", "x", "/"].includes(value)) {
-        operator = value === "x" ? "*" : value;
+        }
+      } 
+      else if (["+", "-", "×", "/"].includes(value)) {
+        operator = value === "×" ? "*" : value;
         previousInput = currentInput;
         currentInput = "";
-              }  else {
+      } 
+      else {
         currentInput += value;
         display.innerText = currentInput;
-              }
-
-        })
-     }
-})
+      }
+    });
+  });
+});
